@@ -1,0 +1,35 @@
+3. Brief Write-up
+1. Circular Dependency Detection Algorithm & Time Complexity
+
+To detect circular dependencies, I modeled tasks and their dependencies as a directed graph, where each task is a node and each dependency is a directed edge from one task to another.
+
+Before saving a new dependency, I build an adjacency list from existing dependencies and temporarily add the new edge. I then run a Depth-First Search (DFS) starting from the task being updated. During DFS, I maintain a recursion stack to track the current path. If a task is encountered that already exists in the recursion stack, it indicates a circular dependency.
+
+This approach prevents invalid dependency chains such as A → B → C → A.
+
+Time Complexity:
+The time complexity of this algorithm is O(V + E), where:
+
+V is the number of tasks
+
+E is the number of dependencies
+
+This is efficient for the expected number of tasks in the system.
+
+2. Most Challenging Part & How I Solved It
+
+The most challenging part was reliably detecting circular dependencies before saving them to the database. Handling this incorrectly could easily corrupt the task dependency structure.
+
+I solved this by performing cycle detection in memory before persisting the dependency. Using DFS with a recursion stack allowed me to clearly detect cycles and reject invalid dependencies early, ensuring data integrity without relying on complex database constraints.
+
+3️. Improvements With More Time
+
+Given more time, I would:
+
+Add automatic status propagation so that completing a task updates dependent tasks in real time
+
+Implement a richer graph visualization using SVG or Canvas for better dependency clarity
+
+Add user authentication and concurrency handling for multi-user environments
+
+Optimize performance for very large task graphs using caching or batch processing
