@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Task System</h2>
+<input id="t"><button onclick="add()">Add</button>
+<ul id="list"></ul>
+
+<script>
+const API="http://127.0.0.1:8000/api/tasks/";
+
+function load(){
+ fetch(API).then(r=>r.json()).then(d=>{
+  list.innerHTML='';
+  d.forEach(x=>list.innerHTML+=`<li>${x.title}</li>`);
+ });
+}
+
+function add(){
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({title:t.value})}).then(load);
+ t.value='';
+}
+
+load();
+</script>
+</body>
+</html>
